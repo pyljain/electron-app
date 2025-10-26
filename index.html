@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <!-- https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'"
+    />
+    <meta
+      http-equiv="X-Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'"
+    />
+    <title>Stylus Desktop App</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        background: transparent;
+        padding: 16px;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-app-region: drag;
+      }
+
+      .container {
+        width: 100%;
+        background: white;
+        padding: 24px;
+        border-radius: 20px;
+        -webkit-app-region: no-drag;
+      }
+
+      .input-wrapper {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+
+      .input-field {
+        flex: 1;
+        border: none;
+        outline: none;
+        font-size: 28px;
+        color: #666;
+        background: white;
+        padding: 12px 16px;
+        border-radius: 12px;
+        font-weight: 400;
+      }
+
+      .input-field::placeholder {
+        color: #999;
+      }
+
+      .controls {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .left-buttons {
+        display: flex;
+        gap: 8px;
+      }
+
+      .icon-button {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        border: 1px solid #e5e5e5;
+        background: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+
+      .icon-button:hover {
+        background: #f9f9f9;
+        border-color: #d0d0d0;
+      }
+
+      .icon-button:active {
+        transform: scale(0.95);
+      }
+
+      .icon-button svg {
+        width: 20px;
+        height: 20px;
+        stroke: #666;
+        stroke-width: 2;
+        fill: none;
+      }
+
+      .right-controls {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .model-selector {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 16px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+
+      .model-selector:hover {
+        background: #f9f9f9;
+      }
+
+      .model-name {
+        font-size: 16px;
+        color: #333;
+      }
+
+      .chevron {
+        width: 16px;
+        height: 16px;
+        stroke: #666;
+        stroke-width: 2;
+        fill: none;
+      }
+
+      .submit-button {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        border: none;
+        background: #d4a894;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+
+      .submit-button:hover {
+        background: #c99885;
+      }
+
+      .submit-button:active {
+        transform: scale(0.95);
+      }
+
+      .submit-button svg {
+        width: 20px;
+        height: 20px;
+        stroke: white;
+        stroke-width: 2;
+        fill: none;
+      }
+
+      .file-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 12px;
+        min-height: 0;
+      }
+
+      .file-chip {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 12px;
+        background: #f0f0f0;
+        border-radius: 8px;
+        font-size: 14px;
+        color: #333;
+      }
+
+      .file-chip-remove {
+        cursor: pointer;
+        color: #666;
+        font-weight: bold;
+        font-size: 16px;
+        line-height: 1;
+        padding: 0 4px;
+        border-radius: 4px;
+        transition: background 0.2s;
+      }
+
+      .file-chip-remove:hover {
+        background: #ddd;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="file-list" id="fileList"></div>
+      <div class="input-wrapper">
+        <input type="text" class="input-field" id="queryInput" placeholder="How can I help you today?" />
+        <input type="file" id="fileInput" multiple style="display: none;" />
+      </div>
+      <div class="controls">
+        <div class="left-buttons">
+          <button class="icon-button" id="addFileBtn" title="Attach files">
+            <svg viewBox="0 0 24 24">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+          </button>
+          <button class="icon-button" title="Settings">
+            <svg viewBox="0 0 24 24">
+              <line x1="4" y1="9" x2="20" y2="9"></line>
+              <line x1="4" y1="15" x2="20" y2="15"></line>
+              <circle cx="8" cy="9" r="2"></circle>
+              <circle cx="16" cy="15" r="2"></circle>
+            </svg>
+          </button>
+          <button class="icon-button" title="History">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+          </button>
+        </div>
+        <div class="right-controls">
+          <div class="model-selector">
+            <span class="model-name">Sonnet 4.5</span>
+            <svg class="chevron" viewBox="0 0 24 24">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </div>
+          <button class="submit-button" id="submitBtn" title="Submit">
+            <svg viewBox="0 0 24 24">
+              <line x1="12" y1="19" x2="12" y2="5"></line>
+              <polyline points="5 12 12 5 19 12"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const { shell } = require('electron');
+      const { ipcRenderer } = require('electron');
+
+      const queryInput = document.getElementById('queryInput');
+      const submitBtn = document.getElementById('submitBtn');
+      const addFileBtn = document.getElementById('addFileBtn');
+      const fileInput = document.getElementById('fileInput');
+      const fileList = document.getElementById('fileList');
+
+      let selectedFiles = [];
+
+      // Handle file selection
+      fileInput.addEventListener('change', (e) => {
+        const files = Array.from(e.target.files);
+        selectedFiles = [...selectedFiles, ...files];
+        renderFileList();
+        // Reset input so same file can be selected again
+        fileInput.value = '';
+      });
+
+      // Render file chips
+      function renderFileList() {
+        fileList.innerHTML = '';
+        selectedFiles.forEach((file, index) => {
+          const chip = document.createElement('div');
+          chip.className = 'file-chip';
+          chip.innerHTML = `
+            <span>${file.name}</span>
+            <span class="file-chip-remove" data-index="${index}">×</span>
+          `;
+          fileList.appendChild(chip);
+        });
+
+        // Add remove handlers
+        document.querySelectorAll('.file-chip-remove').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            const index = parseInt(e.target.dataset.index);
+            selectedFiles.splice(index, 1);
+            renderFileList();
+          });
+        });
+      }
+
+      // Open file picker when plus button is clicked
+      addFileBtn.addEventListener('click', () => {
+        fileInput.click();
+      });
+
+      function handleSubmit() {
+        const query = queryInput.value.trim();
+        if (query) {
+          // Encode the query for URL
+          const encodedQuery = encodeURIComponent(query);
+          const googleUrl = `https://www.google.com/search?q=${encodedQuery}`;
+
+          // Open in default browser
+          shell.openExternal(googleUrl);
+
+          // Clear input and files
+          queryInput.value = '';
+          selectedFiles = [];
+          renderFileList();
+
+          // Hide window after submission
+          ipcRenderer.send('hide-window');
+        }
+      }
+
+      // Handle button click
+      submitBtn.addEventListener('click', handleSubmit);
+
+      // Handle Enter key
+      queryInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+          handleSubmit();
+        }
+      });
+
+      // Focus input when window is shown
+      window.addEventListener('focus', () => {
+        queryInput.focus();
+      });
+    </script>
+  </body>
+</html>
