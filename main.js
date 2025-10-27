@@ -5,7 +5,7 @@ let mainWindow = null
 const createWindow = () => {
   mainWindow = new BrowserWindow({
     width: 800,
-    height: 320,
+    height: 200,
     frame: false,
     resizable: false,
     transparent: true,
@@ -32,7 +32,7 @@ const positionWindow = () => {
 
   const windowBounds = mainWindow.getBounds()
   const x = Math.floor((width - windowBounds.width) / 2)
-  const y = Math.floor(height - windowBounds.height - (height * 0.01))
+  const y = Math.floor(height - windowBounds.height - (height * 0.005))
 
   mainWindow.setPosition(x, y)
 }

@@ -32,147 +32,114 @@
 
       .container {
         width: 100%;
-        background: white;
-        padding: 24px;
-        border-radius: 20px;
+        background: transparent;
+        padding: 0;
         -webkit-app-region: no-drag;
       }
 
       .input-wrapper {
         display: flex;
         align-items: center;
-        gap: 12px;
-        margin-bottom: 16px;
+        margin-bottom: 24px;
         position: relative;
+        padding: 1.5px;
+        border-radius: 50px;
+        background: linear-gradient(90deg, #4CC9F0 0%, #B794F6 50%, #F72585 100%);
+      }
+
+      .input-container {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        background: white;
+        border-radius: 48px;
+        padding: 16px 24px;
+        gap: 12px;
       }
 
       .input-icon {
-        position: absolute;
-        left: 16px;
         width: 32px;
         height: 32px;
-        pointer-events: none;
-        z-index: 1;
+        flex-shrink: 0;
       }
 
       .input-field {
         flex: 1;
         border: none;
         outline: none;
-        font-size: 28px;
+        font-size: 18px;
         color: #666;
-        background: white;
-        padding: 12px 16px 12px 56px;
-        border-radius: 12px;
+        background: transparent;
         font-weight: 400;
+        min-width: 0;
       }
 
       .input-field::placeholder {
         color: #999;
       }
 
-      .controls {
+      .model-selector-inline {
         display: flex;
         align-items: center;
-        justify-content: space-between;
-      }
-
-      .left-buttons {
-        display: flex;
-        gap: 8px;
-      }
-
-      .icon-button {
-        width: 48px;
-        height: 48px;
-        border-radius: 12px;
-        border: 1px solid #e5e5e5;
-        background: white;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        cursor: pointer;
-        transition: all 0.2s;
-      }
-
-      .icon-button:hover {
-        background: #f9f9f9;
-        border-color: #d0d0d0;
-      }
-
-      .icon-button:active {
-        transform: scale(0.95);
-      }
-
-      .icon-button svg {
-        width: 20px;
-        height: 20px;
-        stroke: #666;
-        stroke-width: 2;
-        fill: none;
-      }
-
-      .right-controls {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-      }
-
-      .model-selector {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        padding: 8px 16px;
-        border-radius: 8px;
+        gap: 6px;
+        padding: 6px 12px;
+        border-radius: 20px;
+        background: #f5f5f5;
         cursor: pointer;
         transition: background 0.2s;
+        flex-shrink: 0;
       }
 
-      .model-selector:hover {
-        background: #f9f9f9;
+      .model-selector-inline:hover {
+        background: #e8e8e8;
       }
 
-      .model-name {
-        font-size: 16px;
-        color: #333;
+      .model-name-inline {
+        font-size: 14px;
+        color: #666;
+        font-style: italic;
+        font-weight: 400;
+        white-space: nowrap;
       }
 
-      .chevron {
-        width: 16px;
-        height: 16px;
+      .chevron-inline {
+        width: 14px;
+        height: 14px;
         stroke: #666;
         stroke-width: 2;
         fill: none;
       }
 
-      .submit-button {
+      .input-submit-btn {
         width: 48px;
         height: 48px;
-        border-radius: 12px;
+        border-radius: 50%;
         border: none;
-        background: #d4a894;
+        background: #2d2d2d;
         display: flex;
         align-items: center;
         justify-content: center;
         cursor: pointer;
         transition: all 0.2s;
+        flex-shrink: 0;
       }
 
-      .submit-button:hover {
-        background: #c99885;
+      .input-submit-btn:hover {
+        background: #1a1a1a;
       }
 
-      .submit-button:active {
+      .input-submit-btn:active {
         transform: scale(0.95);
       }
 
-      .submit-button svg {
-        width: 20px;
-        height: 20px;
+      .input-submit-btn svg {
+        width: 24px;
+        height: 24px;
         stroke: white;
         stroke-width: 2;
         fill: none;
       }
+
 
       .file-list {
         display: flex;
@@ -213,41 +180,16 @@
     <div class="container">
       <div class="file-list" id="fileList"></div>
       <div class="input-wrapper">
-        <img src="icons/light-sw.svg" class="input-icon" alt="icon" />
-        <input type="text" class="input-field" id="queryInput" placeholder="How can I help you today?" />
-        <input type="file" id="fileInput" multiple style="display: none;" />
-      </div>
-      <div class="controls">
-        <div class="left-buttons">
-          <button class="icon-button" id="addFileBtn" title="Attach files">
-            <svg viewBox="0 0 24 24">
-              <line x1="12" y1="5" x2="12" y2="19"></line>
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-            </svg>
-          </button>
-          <button class="icon-button" title="Settings">
-            <svg viewBox="0 0 24 24">
-              <line x1="4" y1="9" x2="20" y2="9"></line>
-              <line x1="4" y1="15" x2="20" y2="15"></line>
-              <circle cx="8" cy="9" r="2"></circle>
-              <circle cx="16" cy="15" r="2"></circle>
-            </svg>
-          </button>
-          <button class="icon-button" title="History">
-            <svg viewBox="0 0 24 24">
-              <circle cx="12" cy="12" r="9"></circle>
-              <polyline points="12 6 12 12 16 14"></polyline>
-            </svg>
-          </button>
-        </div>
-        <div class="right-controls">
-          <div class="model-selector">
-            <span class="model-name">Sonnet 4.5</span>
-            <svg class="chevron" viewBox="0 0 24 24">
+        <div class="input-container">
+          <img src="icons/light-sw.svg" class="input-icon" alt="icon" />
+          <input type="text" class="input-field" id="queryInput" placeholder="Ask a quick question..." />
+          <div class="model-selector-inline">
+            <span class="model-name-inline">Gemini 2.5 Flash</span>
+            <svg class="chevron-inline" viewBox="0 0 24 24">
               <polyline points="6 9 12 15 18 9"></polyline>
             </svg>
           </div>
-          <button class="submit-button" id="submitBtn" title="Submit">
+          <button class="input-submit-btn" id="submitBtn" title="Submit">
             <svg viewBox="0 0 24 24">
               <line x1="12" y1="19" x2="12" y2="5"></line>
               <polyline points="5 12 12 5 19 12"></polyline>
@@ -255,6 +197,7 @@
           </button>
         </div>
       </div>
+      <input type="file" id="fileInput" multiple style="display: none;" />
     </div>
 
     <script>
@@ -263,7 +206,6 @@
 
       const queryInput = document.getElementById('queryInput');
       const submitBtn = document.getElementById('submitBtn');
-      const addFileBtn = document.getElementById('addFileBtn');
       const fileInput = document.getElementById('fileInput');
       const fileList = document.getElementById('fileList');
 
@@ -300,11 +242,6 @@
           });
         });
       }
-
-      // Open file picker when plus button is clicked
-      addFileBtn.addEventListener('click', () => {
-        fileInput.click();
-      });
 
       function handleSubmit() {
         const query = queryInput.value.trim();
