@@ -25,10 +25,23 @@ const createWindow = () => {
   mainWindow.hide()
 }
 
+const positionWindow = () => {
+  const { screen } = require('electron')
+  const primaryDisplay = screen.getPrimaryDisplay()
+  const { width, height } = primaryDisplay.workAreaSize
+
+  const windowBounds = mainWindow.getBounds()
+  const x = Math.floor((width - windowBounds.width) / 2)
+  const y = Math.floor(height - windowBounds.height - (height * 0.01))
+
+  mainWindow.setPosition(x, y)
+}
+
 const toggleWindow = () => {
   if (mainWindow.isVisible()) {
     mainWindow.hide()
   } else {
+    positionWindow()
     mainWindow.show()
     mainWindow.focus()
   }
